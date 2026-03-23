@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<!--
+  ════════════════════════════════════════════════════════
+  THE HUMAN LAB — Client Intelligence Environment
+  ════════════════════════════════════════════════════════
+  HOW TO CREATE A NEW CLIENT PAGE:
+  1. Duplicate this file
+  2. Rename to: firstname-lastname.html (all lowercase, hyphenated)
+  3. Fill in the CONFIG block below — nothing else needs changing
+  4. Upload to your GitHub Pages repo under /clients/
+  5. Send client their unique URL — that's it
+  ════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>The Human Lab — Client Environment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ── VARIABLES ─────────────────────────────── */
+:root {
+  --gold:       #BAA36C;
+  --gold-dim:   rgba(186,163,108,0.12);
+  --gold-line:  rgba(186,163,108,0.25);
+  --charcoal:   #111010;
+  --mid:        #2c2c2c;
+  --muted:      #6b6660;
+  --light:      #9a9590;
+  --cream:      #E8E4DC;
+  --bg:         #F7F5F2;
+  --white:      #ffffff;
+  --border:     #e8e4de;
+}
+
+/* ── RESET ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+body {
+  min-height: 100%;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
+}
+
+/* ── PAGE LOAD ANIMATION ───────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.reveal { animation: fadeUp 0.7s ease both; }
+.reveal-1 { animation-delay: 0.05s; }
+.reveal-2 { animation-delay: 0.15s; }
+.reveal-3 { animation-delay: 0.28s; }
+.reveal-4 { animation-delay: 0.42s; }
+.reveal-5 { animation-delay: 0.55s; }
+
+/* ── HEADER ────────────────────────────────── */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: fadeIn 0.5s ease both;
+}
+
+.wordmark { display: flex; flex-direction: column; gap: 3px; }
+
+.wordmark-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 1.3rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  line-height: 1;
+}
+
+.wordmark-sub {
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.sys-mark {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  color: var(--light);
+  text-transform: uppercase;
+}
+
+.confidential-badge {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-line);
+  padding: 3px 8px;
+}
+
+/* ── MAIN ──────────────────────────────────── */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 40px 80px;
+}
+
+/* ── WELCOME BLOCK ─────────────────────────── */
+.welcome-block {
+  margin-bottom: 48px;
+}
+
+.welcome-eyebrow {
+  font-size: 0.58rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.welcome-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 3rem;
+  line-height: 1.1;
+  color: var(--charcoal);
+  margin-bottom: 10px;
+}
+
+.welcome-name em {
+  font-style: italic;
+  color: var(--mid);
+}
+
+.welcome-tagline {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+
+/* ── DIVIDER ───────────────────────────────── */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold) 0%, rgba(186,163,108,0.1) 100%);
+  margin-bottom: 40px;
+  width: 120px;
+}
+
+/* ── INFO PANEL ────────────────────────────── */
+.info-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 32px 36px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.info-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), rgba(186,163,108,0.2));
+}
+
+.info-panel::after {
+  content: 'ACTIVE ENGAGEMENT';
+  position: absolute;
+  top: 18px; right: 24px;
+  font-size: 0.5rem;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.8fr;
+  gap: 36px;
+}
+
+.info-item {}
+
+.info-key {
+  font-size: 0.56rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.info-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  line-height: 1.4;
+}
+
+/* ── ACCESS SECTION ────────────────────────── */
+.access-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.access-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.access-btn {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 22px 26px;
+  text-decoration: none;
+  color: var(--charcoal);
+  transition: border-color 0.25s, background 0.25s, transform 0.2s;
+  position: relative;
+  cursor: pointer;
+}
+
+.access-btn::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.25s ease;
+}
+
+.access-btn:hover {
+  border-color: var(--gold-line);
+  background: var(--gold-dim);
+  transform: translateX(2px);
+}
+
+.access-btn:hover::before {
+  transform: scaleY(1);
+}
+
+.access-btn.full-width {
+  grid-column: 1 / -1;
+}
+
+.btn-icon-wrap {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+
+.access-btn:hover .btn-icon-wrap { opacity: 0.8; }
+
+.btn-icon-wrap svg {
+  width: 22px;
+  height: 22px;
+}
+
+.btn-content { display: flex; flex-direction: column; gap: 4px; }
+
+.btn-title {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  font-weight: 500;
+}
+
+.btn-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.btn-arrow {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+
+.access-btn:hover .btn-arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+/* ── FOOTER ────────────────────────────────── */
+.page-footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 40px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+}
+
+.footer-left {
+  font-size: 0.6rem;
+  color: var(--light);
+  letter-spacing: 0.12em;
+  line-height: 1.8;
+}
+
+.footer-right {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  color: var(--light);
+  text-align: right;
+}
+
+/* ── RESPONSIVE ────────────────────────────── */
+@media (max-width: 680px) {
+  .site-header { padding: 20px 24px; }
+  .main { padding: 40px 24px 60px; }
+  .welcome-name { font-size: 2.2rem; }
+  .info-grid { grid-template-columns: 1fr; gap: 20px; }
+  .access-grid { grid-template-columns: 1fr; }
+  .access-btn.full-width { grid-column: 1; }
+  .page-footer { flex-direction: column; gap: 12px; padding: 20px 24px 32px; }
+  .footer-right { text-align: left; }
+  .header-right { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+  ⚙️  CLIENT CONFIG — EDIT THIS BLOCK ONLY
+  ════════════════════════════════════════════ -->
+<script>
+const CLIENT = {
+  name:        "Alexandra Winters",          // Displayed as "Welcome, [Name]"
+  reference:   "CLT-001",                   // Internal reference code
+  focus:       "Structural Decision Framework — Phase 2",   // What you're working on together
+  workingArea: "Leadership Architecture Review",      // e.g. Leadership Architecture
+  lastUpdated: "23 March 2026",             // Date of last update
+  links: {
+    main:      "https://drive.google.com/drive/folders/REPLACE",  // Main intelligence folder
+    reports:   "https://drive.google.com/drive/folders/REPLACE",  // Reports folder
+    protocols: "https://drive.google.com/drive/folders/REPLACE",  // Active protocols folder
+    resources: "https://drive.google.com/drive/folders/REPLACE",  // Resources folder
+    sessions:  "https://drive.google.com/drive/folders/REPLACE"   // Session notes folder
+  }
+};
+</script>
+<!-- ════════════════════════════════════════════
+  END CONFIG — do not edit below this line
+  ════════════════════════════════════════════ -->
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="wordmark">
+    <span class="wordmark-main">The Human Lab</span>
+    <span class="wordmark-sub">Client Intelligence Environment</span>
+  </div>
+  <div class="header-right">
+    <span class="confidential-badge">Confidential</span>
+    <span class="sys-mark">[ THL-SYS ]</span>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- Welcome -->
+  <div class="welcome-block reveal reveal-1">
+    <p class="welcome-eyebrow">The Human Lab &nbsp;·&nbsp; Private Client Environment</p>
+    <h1 class="welcome-name" id="clientName">–</h1>
+    <p class="welcome-tagline" id="clientRef">–</p>
+  </div>
+
+  <div class="gold-divider reveal reveal-2"></div>
+
+  <!-- Info Panel -->
+  <div class="info-panel reveal reveal-2">
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-key">Current Focus</span>
+        <span class="info-val" id="infoFocus">–</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Primary Working Area</span>
+        <span class="info-val" id="infoArea">–</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Last Updated</span>
+        <span class="info-val" id="infoDate">–</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Access Buttons -->
+  <p class="access-label reveal reveal-3">Access Environments</p>
+
+  <div class="access-grid reveal reveal-3" id="accessGrid">
+    <!-- Populated by JS -->
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div class="footer-left">
+    The Human Lab &nbsp;·&nbsp; Kaylee-Jane Inglis<br>
+    This environment is private and non-transferable.
+  </div>
+  <div class="footer-right" id="footerRef">–</div>
+</footer>
+
+<!-- RENDER -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  // Populate text fields
+  document.getElementById('clientName').innerHTML =
+    'Welcome, <em>' + CLIENT.name + '</em>';
+  document.getElementById('clientRef').textContent =
+    'Client Reference: ' + CLIENT.reference + ' · Private Access Environment';
+  document.getElementById('infoFocus').textContent   = CLIENT.focus;
+  document.getElementById('infoArea').textContent    = CLIENT.workingArea;
+  document.getElementById('infoDate').textContent    = CLIENT.lastUpdated;
+  document.getElementById('footerRef').textContent   =
+    'Ref: ' + CLIENT.reference + ' · ' + CLIENT.lastUpdated;
+
+  // Access buttons definition
+  const buttons = [
+    {
+      key:      'main',
+      title:    'Client Intelligence File',
+      subtitle: 'Primary intelligence folder',
+      icon:     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`
+    },
+    {
+      key:      'reports',
+      title:    'Reports',
+      subtitle: 'Diagnostic & session reports',
+      icon:     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`
+    },
+    {
+      key:      'protocols',
+      title:    'Active Protocols',
+      subtitle: 'Current working protocols',
+      icon:     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`
+    },
+    {
+      key:      'resources',
+      title:    'Resources',
+      subtitle: 'Reference materials & instruments',
+      icon:     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+    },
+    {
+      key:      'sessions',
+      title:    'Session Notes',
+      subtitle: 'Notes & session records',
+      icon:     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`
+    }
+  ];
+
+  const grid = document.getElementById('accessGrid');
+  buttons.forEach(function(btn, i) {
+    const isLast = (i === buttons.length - 1) && (buttons.length % 2 !== 0);
+    const a = document.createElement('a');
+    a.href   = CLIENT.links[btn.key] || '#';
+    a.target = '_blank';
+    a.rel    = 'noopener noreferrer';
+    a.className = 'access-btn reveal reveal-' + (Math.min(i + 3, 5));
+    if (isLast) a.classList.add('full-width');
+    a.innerHTML = `
+      <div class="btn-icon-wrap">${btn.icon}</div>
+      <div class="btn-content">
+        <span class="btn-title">View ${btn.title}</span>
+        <span class="btn-subtitle">${btn.subtitle}</span>
+      </div>
+      <span class="btn-arrow">→</span>
+    `;
+    grid.appendChild(a);
+  });
+
+  // Update page title
+  document.title = 'THL · ' + CLIENT.name + ' · Client Environment';
+});
+</script>
+
+</body>
+</html>
